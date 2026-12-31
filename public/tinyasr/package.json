@@ -1,0 +1,9 @@
+{
+  "name": "tinyasr-browser",
+  "version": "1.0.0",
+  "description": "On-device speech recognition for the browser, using TinyASR",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "license": "Apache-2.0"
+}

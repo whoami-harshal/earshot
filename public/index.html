@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earshot: private speech to text</title>
+<meta name="description" content="Turn speech into text in your browser. Nothing you say or open is uploaded.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Earshot</h1>
+    <p>Speech to text that never leaves your browser.</p>
+  </header>
+
+  <section class="console" aria-label="Recorder">
+    <div class="language">
+      <label for="language">Spoken language</label>
+      <select id="language"></select>
+      <span id="pack" class="note"></span>
+    </div>
+    <div class="strip">
+      <output id="clock" aria-label="Length">0:00</output>
+      <canvas id="trace" aria-hidden="true"></canvas>
+    </div>
+    <div class="actions">
+      <button id="record" class="record" disabled><i aria-hidden="true"></i><span>Record</span></button>
+      <button id="open" disabled>Open audio or video</button>
+      <button id="cancel" hidden>Cancel</button>
+      <input id="file" type="file" accept="audio/*,video/*" hidden>
+      <p id="status" role="status">Starting…</p>
+    </div>
+    <progress id="progress" max="1" value="0" hidden aria-label="Progress"></progress>
+  </section>
+
+  <section aria-label="Transcript">
+    <div class="tools">
+      <h2 id="source">Transcript</h2>
+      <button id="undo" hidden>Bring back previous</button>
+      <div id="exports" class="group" hidden>
+        <button data-export="copy">Copy</button>
+        <button data-export="txt">TXT</button>
+        <button data-export="srt">SRT</button>
+        <button data-export="vtt">VTT</button>
+        <button id="clear">Clear</button>
+      </div>
+    </div>
+    <audio id="player" controls hidden></audio>
+    <p id="empty">Press Record and talk, or drop a file anywhere on this page.</p>
+    <div id="transcript"></div>
+  </section>
+</main>
+</body>
+</html>
