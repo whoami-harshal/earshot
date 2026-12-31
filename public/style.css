@@ -1,13 +1,8 @@
 :root {
-  --page: #f3f6f8; --panel: #fff; --ink: #16202a; --soft: #566574; --line: #d3dbe2;
-  --signal: #cf3227; --signal-ink: #fff; --mark: #cfe2fb; --trace: #7c8c9b;
+  color-scheme: dark;
+  --page: #10161c; --panel: #18212a; --ink: #e6ecf1; --soft: #9aa9b8; --line: #2d3945;
+  --signal: #f0594d; --signal-ink: #16202a; --mark: #274a78; --trace: #6f8193;
   --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #10161c; --panel: #18212a; --ink: #e6ecf1; --soft: #9aa9b8; --line: #2d3945;
-    --signal: #f0594d; --signal-ink: #16202a; --mark: #274a78; --trace: #6f8193;
-  }
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }

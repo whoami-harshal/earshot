@@ -193,7 +193,6 @@ function peaksOf(pcm) {
   return out;
 }
 new ResizeObserver(drawSoon).observe(ui.trace);
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawSoon);
 
 // ---- recording --------------------------------------------------------------------------------------------------
 const shift = (words, by) => (by ? words.map((w) => ({ ...w, start: w.start + by, end: w.end + by })) : words);
