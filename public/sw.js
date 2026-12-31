@@ -1,7 +1,16 @@
 // Lets the site open without a connection. Network first, so a new deployment shows up right away.
 // Speech models are not handled here: the tinyasr module keeps those itself.
 const CACHE = "site";
-self.addEventListener("install", () => self.skipWaiting());
+// Saved up front, because the first visit loads these before this worker is in charge.
+const FILES = [
+  "./", "app.js", "style.css", "icon.svg",
+  ...["index", "audio", "format", "models", "worker"].map((f) => `tinyasr/${f}.js`),
+  ...["tinyasr", "tinyasr-relaxed", "tinyasr-mt", "tinyasr-mt-relaxed"].map((f) => `tinyasr/wasm/${f}.wasm`),
+];
+self.addEventListener("install", (ev) => {
+  self.skipWaiting();
+  ev.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
+});
 self.addEventListener("activate", (ev) => ev.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", (ev) => {
   const { request } = ev;

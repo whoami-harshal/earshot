@@ -1,6 +1,8 @@
 # Earshot
 
-Private speech to text in your browser. No server, no API key, and it works offline after the first visit.
+Private speech to text in your browser. No server, no API key, and it works offline once your language is downloaded.
+
+**[Try it: earshot-tan.vercel.app](https://earshot-tan.vercel.app)**
 
 ![Earshot showing the transcript of an audio file, with the word being played highlighted](docs/screenshot.png)
 
