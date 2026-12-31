@@ -24,7 +24,8 @@ Then open http://localhost:3000. It needs Node 18 or later, and there is nothing
 
 ## Put it on Vercel
 
-Run `npx vercel` in this folder, or import the repository at vercel.com. `vercel.json` already has the settings.
+Import the repository at [vercel.com/new](https://vercel.com/new) and press Deploy; `vercel.json` already has the settings.
+After that, every push to `main` updates the site. To deploy from your computer instead, run `npx vercel --prod`.
 
 ## Use it in your own project
 
